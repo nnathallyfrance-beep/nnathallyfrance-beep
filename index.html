@@ -332,11 +332,34 @@
       color: var(--ink-muted);
     }
 
+    .author-top {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.85rem, 2vw, 1.25rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .author-avatar {
+      width: clamp(64px, 12vw, 88px);
+      height: clamp(64px, 12vw, 88px);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
     .author-box h2 {
       font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.05rem);
       font-weight: 600;
       color: var(--ink);
-      margin: 0 0 0.45rem 0;
+      margin: 0 0 0.2rem 0;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: calc(var(--fs-ui) * 0.92);
+      color: var(--ink-muted);
     }
 
     .author-box p {
@@ -536,7 +559,13 @@
         </section>
 
         <aside class="author-box" id="about-me">
-          <h2>About Me</h2>
+          <div class="author-top">
+            <img src="profile_picture.jpg" alt="Nathally France A. Nuñez" class="author-avatar" />
+            <div>
+              <h2>About Me</h2>
+              <p class="author-role">Nathally France A. Nuñez &middot; BSBA Management</p>
+            </div>
+          </div>
           <p>
             Hi, I'm <strong>Nathally France A. Nuñez</strong>, a <strong>BSBA Management</strong> student. I wrote and published this reflection for <strong>The Life and Works of Rizal</strong> (November 1, 2026) to explore how José Rizal used literature, journalism, and historical commentary to give ordinary Filipinos a voice.
           </p>
