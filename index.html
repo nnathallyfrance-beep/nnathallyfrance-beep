@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José Rizal and the Power of Writing in the Reform Movement | Nathally France A. Nuñez</title>
+  <meta name="author" content="Nathally France A. Nuñez" />
+  <meta name="description" content="Personal blog post by Nathally France A. Nuñez on José Rizal, Noli Me Tangere, La Solidaridad, and reform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fcfbf8;
+      --surface-subtle: #efece4;
+      --ink: #181a1d;
+      --ink-muted: #575e68;
+      --line: #ded9ce;
+      --track: #d4cec2;
+      --thumb: #ffffff;
+      --focus: #294b7a;
+
+      /* Dynamic proportions across screen sizes */
+      --content-w: clamp(30ch, 66vw, 66ch);
+      --page-px: clamp(0.85rem, 4vw, 2.5rem);
+      --card-p: clamp(1.2rem, 4vw, 3rem);
+      --para-gap: clamp(1.1rem, 2vw, 1.6rem);
+      --sec-gap: clamp(2rem, 4vw, 3rem);
+
+      --fs-body: clamp(1.02rem, 0.22vw + 0.97rem, 1.16rem);
+      --fs-h1: clamp(1.6rem, 2.4vw + 1.05rem, 2.4rem);
+      --fs-h2: clamp(1.1rem, 0.45vw + 0.98rem, 1.28rem);
+      --fs-ui: clamp(0.82rem, 0.14vw + 0.78rem, 0.9rem);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121417;
+      --surface: #191c20;
+      --surface-subtle: #202429;
+      --ink: #e8eaed;
+      --ink-muted: #9aa2b0;
+      --line: #2a2f37;
+      --track: #343a44;
+      --thumb: #e8eaed;
+      --focus: #7aa2d6;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      font-size: var(--fs-body);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Blog Header & Nav */
+    .blog-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .blog-header-inner {
+      width: min(100%, calc(var(--content-w) + var(--card-p) * 2));
+      margin-inline: auto;
+      padding: clamp(0.85rem, 1.6vw, 1.15rem) var(--page-px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .blog-brand {
+      font-weight: 700;
+      font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.08rem);
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    .blog-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.65rem, 1.5vw, 1.25rem);
+      font-size: var(--fs-ui);
+    }
+
+    .blog-nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .blog-nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Dark Mode Slider */
+    .theme-slider-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: var(--fs-ui);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .theme-checkbox {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-track {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      background-color: var(--track);
+      border-radius: 999px;
+      transition: background-color 0.22s ease;
+    }
+
+    .slider-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--thumb);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+    }
+
+    .theme-checkbox:checked + .slider-track {
+      background-color: var(--ink-muted);
+    }
+
+    .theme-checkbox:checked + .slider-track::after {
+      transform: translateX(18px);
+    }
+
+    .theme-checkbox:focus-visible + .slider-track {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main Blog Container */
+    .blog-wrap {
+      padding: clamp(1rem, 3vw, 2.5rem) var(--page-px) clamp(2rem, 5vw, 4rem);
+    }
+
+    .post-card {
+      width: min(100%, calc(var(--content-w) + var(--card-p) * 2));
+      margin-inline: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      padding: var(--card-p);
+      overflow: hidden;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .post-header {
+      width: 100%;
+      max-width: var(--content-w);
+      padding-bottom: clamp(1rem, 2vw, 1.5rem);
+      margin-bottom: clamp(1.35rem, 2.8vw, 2rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post-meta-top {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: calc(var(--fs-ui) * 0.9);
+      color: var(--ink-muted);
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+    }
+
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: var(--fs-h1);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.85rem 0;
+    }
+
+    .post-byline {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--fs-ui);
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.65rem;
+    }
+
+    .post-byline strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .post-body {
+      width: 100%;
+      max-width: var(--content-w);
+    }
+
+    .post-body p {
+      margin: 0 0 var(--para-gap) 0;
+    }
+
+    /* Dynamic Responsive Figures (No Cropping or Overflow) */
+    .blog-figure {
+      width: 100%;
+      max-width: 100%;
+      margin: clamp(1.35rem, 2.6vw, 2rem) 0;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--line);
+      padding: clamp(0.6rem, 1.5vw, 1rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .blog-figure img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: clamp(260px, 55vh, 480px);
+      object-fit: contain;
+    }
+
+    .blog-figure figcaption {
+      width: 100%;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: calc(var(--fs-ui) * 0.88);
+      color: var(--ink-muted);
+      line-height: 1.55;
+      padding-top: 0.75rem;
+      text-align: left;
+    }
+
+    /* References */
+    .post-references {
+      width: 100%;
+      max-width: var(--content-w);
+      margin-top: var(--sec-gap);
+      padding-top: clamp(1.2rem, 2.4vw, 1.75rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .post-references h2 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--fs-h2);
+      font-weight: 600;
+      margin: 0 0 0.9rem 0;
+    }
+
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: calc(var(--fs-body) * 0.92);
+      line-height: 1.65;
+    }
+
+    .ref-list li {
+      padding-left: clamp(1.25rem, 2.5vw, 2rem);
+      text-indent: calc(-1 * clamp(1.25rem, 2.5vw, 2rem));
+      margin-bottom: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .ref-list a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 3px;
+    }
+
+    .ref-list a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    /* First-Person Author Bio Box */
+    .author-box {
+      width: 100%;
+      max-width: var(--content-w);
+      margin-top: var(--sec-gap);
+      padding: clamp(1.1rem, 2.4vw, 1.5rem);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--ink-muted);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--fs-ui);
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .author-box h2 {
+      font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.05rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 0.45rem 0;
+    }
+
+    .author-box p {
+      margin: 0 0 0.75rem 0;
+    }
+
+    .author-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.15rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--line);
+      font-size: calc(var(--fs-ui) * 0.92);
+    }
+
+    .author-details strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .author-details a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 3px;
+    }
+
+    .author-details a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .blog-footer {
+      width: 100%;
+      max-width: var(--content-w);
+      margin-top: clamp(1.5rem, 3vw, 2.25rem);
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: calc(var(--fs-ui) * 0.88);
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .blog-nav {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        font-size: 11pt;
+        line-height: 1.6;
+      }
+      .blog-header,
+      .theme-slider-label {
+        display: none;
+      }
+      .blog-wrap {
+        padding: 0;
+      }
+      .post-card {
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .blog-figure {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="blog-header">
+    <div class="blog-header-inner">
+      <a href="#" class="blog-brand">Nathally France A. Nuñez</a>
+      <div class="header-right">
+        <nav class="blog-nav" aria-label="Blog navigation">
+          <a href="#post-top">Post</a>
+          <a href="#references">References</a>
+          <a href="#about-me">About</a>
+        </nav>
+        <label class="theme-slider-label" for="darkModeSlider">
+          <span id="modeText">Dark</span>
+          <input
+            type="checkbox"
+            id="darkModeSlider"
+            class="theme-checkbox"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle dark mode"
+          />
+          <span class="slider-track" aria-hidden="true"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <div class="blog-wrap">
+    <main class="post-card" id="post-top">
+      <article>
+        <header class="post-header">
+          <div class="post-meta-top">
+            <span>The Life and Works of Rizal</span>
+            <span>&bull;</span>
+            <time datetime="2026-11-01">November 1, 2026</time>
+          </div>
+          <h1>José Rizal and the Power of Writing in the Reform Movement</h1>
+          <div class="post-byline">
+            <span>By <strong>Nathally France A. Nuñez</strong></span>
+            <span>&bull;</span>
+            <span>BSBA Management</span>
+          </div>
+        </header>
+
+        <div class="post-body">
+          <p>
+            In <em>Noli Me Tangere</em>, a mother named Sisa cooks a meal for her two sons and waits for them to come home. She doesn't have much to give them, but she knows what they like. While she waits, one of her boys is being held at the church where he works, and she has no idea what happened to him. José Rizal published this story in 1887, and it was about something bigger than one family (Rizal, 1887/2006). Under Spanish rule, a person in power could accuse a child of a crime, and his mother had almost no way to demand an explanation. Through families like Sisa's, Rizal showed readers why Filipinos needed equal rights and a say in their own government.
+          </p>
+
+          <figure class="blog-figure">
+            <img src="rizal-portrait.jpg" alt="Portrait of José Rizal" />
+            <figcaption>José Rizal, whose novels, essays, and historical notes challenged colonial abuses during the reform movement.</figcaption>
+          </figure>
+
+          <p>
+            Rizal was born in Calamba, Laguna, in 1861, to a family wealthy enough to send him to school in Manila (The Editors of Encyclopaedia Britannica, n.d.-a). He studied at the Ateneo and the University of Santo Tomas, then went on to Madrid to continue his medical studies (Library of Congress, n.d.). In Europe he met other Filipinos who were worried about what was happening back home. The Philippines was an ocean away from Spain, but decisions about the islands were still made in the Spanish parliament, and Filipinos had no representatives there to explain how those decisions affected them (The Editors of Encyclopaedia Britannica, n.d.-a). Rizal saw why this mattered. The people living under a law know what it does to them, and an official in Madrid could easily miss that.
+          </p>
+
+          <figure class="blog-figure">
+            <img src="la-solidaridad.jpg" alt="Historical issue of La Solidaridad newspaper" />
+            <figcaption><em>La Solidaridad</em>, the reformist publication where Filipino writers pressed for representation, legal equality, and freedom of expression.</figcaption>
+          </figure>
+
+          <p>
+            Rizal also wrote articles for <em>La Solidaridad</em>, the newspaper of the Propaganda Movement, which pushed for reforms in the Philippines (The Editors of Encyclopaedia Britannica, n.d.-b). In them he called for equality before the law and for more freedom to speak and write about public affairs (The Editors of Encyclopaedia Britannica, n.d.-a). I think these two demands go together. Someone who was treated unfairly has to be free to say what happened, and other people have to be free to discuss it and ask officials to do something. Articles let Rizal explain these ideas directly, while his novels let him do it another way. In a story, readers can follow the person who is complaining and see what it costs a family when nobody listens.
+          </p>
+
+          <figure class="blog-figure">
+            <img src="noli-me-tangere.jpg" alt="Cover illustration of Noli Me Tangere" />
+            <figcaption><em>Noli Me Tangere</em> brought everyday injustice—such as the plight of Sisa, Crispin, and Basilio—into public view.</figcaption>
+          </figure>
+
+          <p>
+            Sisa's younger son, Crispin, is accused of stealing money. He knows his family could never afford the amount he is blamed for taking. His older brother, Basilio, can hear him crying but can't do anything against the man who is punishing him (Rizal, 1887/2006). What hurts the most to me is that Crispin worries about what his mother will think of him. The accusation reaches one of the few places where he feels safe. Rizal lets the brothers talk to each other, so readers get to hear the boy whose explanation means so little to the people in charge. Equality before the law is easier to understand once you have heard Crispin's side.
+          </p>
+
+          <p>
+            Crisóstomo Ibarra deals with his town's problems in a different way, since he has money and an education. After studying in Europe, he comes home hoping to build a school. It seems like a plan everyone could agree on, because children need somewhere to learn and Ibarra is willing to pay for it. But his education and good intentions don't protect him once powerful people turn against him (Rizal, 1887/2006). In <em>El Filibusterismo</em>, published in 1891, he comes back as Simoun (Rizal, 2011). The man who once dreamed of a school for the town's children now uses his wealth and influence to take revenge. This contrast gives the sequel much of its power. Anyone who remembers what Ibarra wanted to build has to wonder how a person with those hopes ended up welcoming destruction.
+          </p>
+
+          <p>
+            Rizal also knew that the way a country's history is told can affect how its people are treated. In 1890 he published an edition of Antonio de Morga's account of the Philippines with his own notes added. He wanted readers to see that Filipinos already had a history before the Spaniards came (The Editors of Encyclopaedia Britannica, n.d.-a). This asked something different from his audience. A reader could feel sorry for Sisa and still believe the Spanish version of the islands' past was complete. By studying an older account and commenting on it, Rizal showed that Filipinos could look at the evidence and help explain their own history.
+          </p>
+
+          <figure class="blog-figure">
+            <img src="dapitan-shrine.jpg" alt="Rizal Shrine grounds in Dapitan" />
+            <figcaption>Dapitan, where Rizal spent four years in exile teaching, practicing medicine, and studying natural history.</figcaption>
+          </figure>
+
+          <p>
+            When Rizal returned to the Philippines in 1892, he founded <em>La Liga Filipina</em>, a society for peaceful reform, and the Spanish authorities soon sent him to Dapitan in Mindanao, where he stayed for four years (The Editors of Encyclopaedia Britannica, n.d.-a). He treated patients, taught students, and studied the local plants and animals (Library of Congress, n.d.). I find his teaching especially meaningful when it is placed next to Ibarra's story. Rizal wrote about how hard it was to start a school under colonial rule, and then, even in exile with his freedom limited, he found a way to teach. His students and his patients could see for themselves what his education was worth.
+          </p>
+
+          <p>
+            Rizal was executed in Manila on December 30, 1896, after the Philippine Revolution had already begun (The Editors of Encyclopaedia Britannica, n.d.-a). He had asked for peaceful reform, but his execution only strengthened the push for independence. He also left behind a quieter question about whose words deserve attention. A student reading <em>Noli Me Tangere</em> already knows that Rizal became a national hero. What takes more attention is the voice he gave a frightened child, or how carefully he described a mother making dinner. Those details still matter because they make readers look at a public problem from the position of the person with the least power to speak, and that is where Rizal's argument for reform is most convincing.
+          </p>
+        </div>
+
+        <section class="post-references" id="references" aria-labelledby="refs-heading">
+          <h2 id="refs-heading">References</h2>
+          <ul class="ref-list">
+            <li>
+              The Editors of Encyclopaedia Britannica. (n.d.-a). José Rizal. In <em>Encyclopaedia Britannica</em>.
+              <a href="https://www.britannica.com/biography/Jose-Rizal" target="_blank" rel="noopener noreferrer">https://www.britannica.com/biography/Jose-Rizal</a>
+            </li>
+            <li>
+              The Editors of Encyclopaedia Britannica. (n.d.-b). Propaganda Movement. In <em>Encyclopaedia Britannica</em>.
+              <a href="https://www.britannica.com/topic/Propaganda-Movement" target="_blank" rel="noopener noreferrer">https://www.britannica.com/topic/Propaganda-Movement</a>
+            </li>
+            <li>
+              Library of Congress. (n.d.). José Rizal. <em>The World of 1898: The Spanish-American War</em>.
+              <a href="https://guides.loc.gov/world-of-1898/jose-rizal" target="_blank" rel="noopener noreferrer">https://guides.loc.gov/world-of-1898/jose-rizal</a>
+            </li>
+            <li>
+              Rizal, J. (2006). <em>Noli me tangere</em> (H. Augenbraum, Trans.). Penguin Books. (Original work published 1887)
+            </li>
+            <li>
+              Rizal, J. (2011). <em>El filibusterismo</em> (H. Augenbraum, Trans.). Penguin Books. (Original work published 1891)
+            </li>
+          </ul>
+        </section>
+
+        <aside class="author-box" id="about-me">
+          <h2>About Me</h2>
+          <p>
+            Hi, I'm <strong>Nathally France A. Nuñez</strong>, a <strong>BSBA Management</strong> student. I wrote and published this reflection for <strong>The Life and Works of Rizal</strong> (November 1, 2026) to explore how José Rizal used literature, journalism, and historical commentary to give ordinary Filipinos a voice.
+          </p>
+          <div class="author-details">
+            <span><strong>Course:</strong> BSBA Management</span>
+            <span><strong>Subject:</strong> The Life and Works of Rizal</span>
+            <span><strong>Email:</strong> <a href="mailto:nnathallyfrance@gmail.com">nnathallyfrance@gmail.com</a></span>
+          </div>
+        </aside>
+
+        <footer class="blog-footer">
+          <span>&copy; 2026 Nathally France A. Nuñez</span>
+          <span><a href="mailto:nnathallyfrance@gmail.com" style="color: inherit; text-decoration: none;">nnathallyfrance@gmail.com</a></span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const darkCheckbox = document.getElementById("darkModeSlider");
+    const modeText = document.getElementById("modeText");
+    const rootEl = document.documentElement;
+
+    function applyMode(mode) {
+      const dark = mode === "dark";
+      rootEl.setAttribute("data-theme", dark ? "dark" : "light");
+      darkCheckbox.checked = dark;
+      darkCheckbox.setAttribute("aria-checked", String(dark));
+      modeText.textContent = dark ? "Dark" : "Light";
+      try {
+        localStorage.setItem("theme", mode);
+      } catch (_) {}
+    }
+
+    let startMode = "light";
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") {
+        startMode = saved;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        startMode = "dark";
+      }
+    } catch (_) {}
+
+    applyMode(startMode);
+
+    darkCheckbox.addEventListener("change", () => {
+      applyMode(darkCheckbox.checked ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
